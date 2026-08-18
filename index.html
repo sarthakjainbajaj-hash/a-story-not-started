@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Story That Hasn't Started Yet ✨</title>
+  <meta name="description" content="A beautiful cinematic proposal for vanshikaa my kuchupuchu.">
+  
+  <!-- Preload Fonts for smooth layout rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background starry night canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Confetti and hearts explosion canvas -->
+  <canvas id="celebration-canvas"></canvas>
+
+  <!-- Floating Audio Controller -->
+  <div class="audio-widget-container">
+    <button id="audio-toggle-btn" class="glass-audio-btn" aria-label="Toggle music">
+      <span class="audio-btn-icon-wrapper">
+        <!-- Audio Play Icon -->
+        <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <!-- Audio Pause Icon (Hidden by default) -->
+        <svg class="icon-pause hidden" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="23" y2="15"></line>
+          <line x1="20" y1="9" x2="20" y2="15"></line>
+        </svg>
+      </span>
+      <span class="audio-btn-text">Play Music</span>
+      <!-- Soundwave animation bars -->
+      <div class="soundwave-bars">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+        <span class="bar bar-4"></span>
+      </div>
+    </button>
+  </div>
+
+  <!-- Cinematic Narrative Slides -->
+  <main class="slides-viewport">
+
+    <!-- Slide 1: The Opening -->
+    <section id="slide-1" class="slide active">
+      <div class="glass-card container-card">
+        <div class="card-glow"></div>
+        <div class="slide-content text-center">
+          <h1 class="cinematic-text line-1 delay-1">Every love story has a beginning…</h1>
+          <p class="cinematic-text line-2 delay-2">Maybe ours could begin today.</p>
+          <div class="button-wrapper delay-3">
+            <button id="start-story-btn" class="glow-btn">
+              <span>Start the Story</span>
+              <svg viewBox="0 0 24 24" class="btn-arrow" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: The Beginning -->
+    <section id="slide-2" class="slide next-inactive">
+      <div class="glass-card container-card scrollable-card">
+        <div class="card-glow"></div>
+        <div class="slide-content">
+          <div class="dialogue-box">
+            <p class="reveal-paragraph text-fade-in" data-delay="0.5">We don't have years of memories.</p>
+            <p class="reveal-paragraph text-fade-in" data-delay="2.0">We don't have a thousand pictures together.</p>
+            <p class="reveal-paragraph text-fade-in" data-delay="3.5">We don't have a story filled with chapters…</p>
+            <p class="reveal-paragraph text-fade-in highlight-serif" data-delay="5.0">But maybe that's the most beautiful part.</p>
+            <p class="reveal-paragraph text-fade-in highlight-gold" data-delay="6.8">Because if you say yes, we get to write the first chapter together.</p>
+          </div>
+          <div class="button-wrapper text-center delay-btn-reveal" style="--btn-delay: 8.5s;">
+            <button id="to-slide3-btn" class="glow-btn">
+              <span>Read on...</span>
+              <svg viewBox="0 0 24 24" class="btn-arrow" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Why I'm Asking -->
+    <section id="slide-3" class="slide next-inactive">
+      <div class="glass-card container-card">
+        <div class="card-glow"></div>
+        <div class="slide-content text-center">
+          <!-- Floating center glowing heart -->
+          <div class="heart-pulse-container">
+            <svg class="pulsing-svg-heart" viewBox="0 0 32 32">
+              <path d="M16,28.261C16,28.261,2.695,20.078,1.261,12.783S5.843,2.478,12.13,2.478S16,7.63,16,7.63s1.261-5.152,7.87-5.152s12.13,3.009,10.696,10.304S16,28.261,16,28.261z"/>
+            </svg>
+            <div class="ambient-pulse-ring ring-1"></div>
+            <div class="ambient-pulse-ring ring-2"></div>
+          </div>
+
+          <div class="why-asking-text">
+            <p class="reveal-paragraph text-fade-in" data-delay="0.5">I don't know what our future will look like…</p>
+            <p class="reveal-paragraph text-fade-in" data-delay="2.0">But I know I'd like to find out.</p>
+            <div class="girlfriend-avatar-wrapper reveal-paragraph" data-delay="3.5">
+              <img src="assets/vanshika.jpg" alt="Vanshika" class="girlfriend-avatar">
+            </div>
+            <h2 class="reveal-paragraph name-reveal highlight-name" data-delay="4.8" id="girlfriends-name-field">So, vanshikaa my kuchupuchu…</h2>
+          </div>
+
+          <div class="button-wrapper delay-btn-reveal text-center" style="--btn-delay: 5.8s;">
+            <button id="to-slide4-btn" class="glow-btn">
+              <span>My Question for You</span>
+              <svg viewBox="0 0 24 24" class="btn-arrow" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: The Proposal -->
+    <section id="slide-4" class="slide next-inactive">
+      <div class="glass-card container-card">
+        <div class="card-glow"></div>
+        <div class="slide-content text-center">
+          <h2 class="proposal-title romantic-font">Will you give us a chance to write our first chapter together?</h2>
+          
+          <!-- Warning/Playful feedback message space -->
+          <div class="proposal-feedback-box">
+            <p id="no-feedback-text" class="feedback-msg-text"></p>
+          </div>
+
+          <!-- Proposal Decision Buttons -->
+          <div class="decision-buttons-row">
+            <button id="yes-btn" class="decision-btn yes-glow-btn">
+              <span class="btn-heart-beat">YES ❤️</span>
+            </button>
+            <button id="no-btn" class="decision-btn no-outline-btn">
+              <span>NO</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: The Beginning of Our Story -->
+    <section id="slide-5" class="slide next-inactive">
+      <div class="glass-card container-card scrollable-card">
+        <div class="card-glow"></div>
+        <div class="slide-content text-center">
+          <div class="epilogue-text">
+            <p class="reveal-paragraph final-text" data-delay="0.5">And just like that…</p>
+            <p class="reveal-paragraph final-text" data-delay="2.0">Our story has its first chapter.</p>
+            <h2 class="reveal-paragraph final-title romantic-font" data-delay="3.5">Chapter 1: The Beginning ❤️</h2>
+          </div>
+
+          <!-- Beating Heart Decorator -->
+          <div class="final-heart-wrapper">
+            <svg class="beating-final-heart" viewBox="0 0 32 32" width="60" height="60">
+              <path fill="url(#heartGrad)" d="M16,28.261C16,28.261,2.695,20.078,1.261,12.783S5.843,2.478,12.13,2.478S16,7.63,16,7.63s1.261-5.152,7.87-5.152s12.13,3.009,10.696,10.304S16,28.261,16,28.261z"/>
+              <defs>
+                <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff4d4d" />
+                  <stop offset="100%" stop-color="#cc0044" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Polaroid Glassmorphism Photo Slot -->
+          <div class="polaroid-outer-slot">
+            <div class="polaroid-frame" id="polaroid-interactive-frame">
+              <div class="polaroid-image-container">
+                <!-- Fallback procedural canvas / SVG illustration of a romantic scene -->
+                <div class="polaroid-fallback hidden" id="polaroid-canvas-placeholder">
+                  <div class="sunset-gradient"></div>
+                  <div class="placeholder-graphic">
+                    <svg viewBox="0 0 24 24" width="48" height="48" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <p class="placeholder-label">Add Our First Picture Together</p>
+                  </div>
+                </div>
+                <!-- Real image that appears once uploaded -->
+                <img id="polaroid-real-img" src="assets/vanshika.jpg" alt="Our first chapter snapshot">
+              </div>
+              <div class="polaroid-caption romantic-font">
+                Our First Chapter ❤️
+              </div>
+            </div>
+            <!-- Hidden File Input for uploading photo locally -->
+            <input type="file" id="photo-file-input" accept="image/*" class="hidden">
+          </div>
+
+          <div class="epilogue-end">
+            <p class="reveal-paragraph final-text" data-delay="5.5">This isn't the end of a love story.</p>
+            <p class="reveal-paragraph final-text highlight-gold" data-delay="7.5">It's the beginning of one.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

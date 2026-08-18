@@ -1,0 +1,839 @@
+/* ==========================================================================
+   CINEMATIC SURPRISE PROPOSAL SYSTEM — STYLE SPECIFICATION
+   Theme: Dark Romantic Glassmorphism ("A Story That Hasn't Started Yet")
+   ========================================================================== */
+
+/* Design Tokens & Configurable Variables */
+:root {
+  --bg-black: #050003;
+  --bg-deep-burgundy: #13020b;
+  --bg-glow-rose: #2e051a;
+  
+  --primary-accent: #ff2a68;      /* Rose Crimson */
+  --primary-glow: rgba(255, 42, 104, 0.45);
+  
+  --secondary-accent: #ffd700;    /* Vintage Gold */
+  --secondary-glow: rgba(255, 215, 0, 0.4);
+  
+  --text-white: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --text-dimmed: rgba(255, 255, 255, 0.45);
+  
+  --glass-bg: rgba(18, 2, 10, 0.55);
+  --glass-border: rgba(255, 42, 104, 0.15);
+  --glass-border-hover: rgba(255, 42, 104, 0.35);
+  
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  --transition-slow: 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-medium: 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-fast: 0.25s ease;
+}
+
+/* ==========================================================================
+   Base & Resets
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Prevents manual scrolling to lock cinematic progression */
+  background-color: var(--bg-black);
+  color: var(--text-white);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Base Body Radial Gradient */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, var(--bg-glow-rose) 0%, var(--bg-deep-burgundy) 50%, var(--bg-black) 100%);
+  z-index: -3;
+}
+
+/* Background star canvases */
+#bg-canvas, #celebration-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#bg-canvas {
+  z-index: -2;
+  pointer-events: none;
+}
+
+#celebration-canvas {
+  z-index: 10;
+  pointer-events: none; /* Confetti falls on top but lets click events pass through */
+}
+
+/* ==========================================================================
+   Global Animations
+   ========================================================================== */
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.08); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.12); }
+  70% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes slow-glow-pulse {
+  0% { box-shadow: 0 0 15px rgba(255, 42, 104, 0.2), inset 0 0 15px rgba(255, 42, 104, 0.1); }
+  50% { box-shadow: 0 0 30px rgba(255, 42, 104, 0.5), inset 0 0 30px rgba(255, 42, 104, 0.2); }
+  100% { box-shadow: 0 0 15px rgba(255, 42, 104, 0.2), inset 0 0 15px rgba(255, 42, 104, 0.1); }
+}
+
+@keyframes wave-bounce {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes cinematic-blur-in {
+  0% {
+    opacity: 0;
+    filter: blur(15px);
+    transform: translateY(25px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes button-glow-breath {
+  0%, 100% { box-shadow: 0 4px 20px var(--primary-glow); }
+  50% { box-shadow: 0 4px 35px rgba(255, 42, 104, 0.8); }
+}
+
+/* ==========================================================================
+   Audio Widget (Floating Player)
+   ========================================================================== */
+.audio-widget-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+.glass-audio-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-white);
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.glass-audio-btn:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 4px 25px rgba(255, 42, 104, 0.25);
+  transform: translateY(-2px);
+}
+
+.glass-audio-btn:active {
+  transform: translateY(0);
+}
+
+.audio-btn-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audio-btn-icon-wrapper svg {
+  transition: transform var(--transition-fast);
+}
+
+.glass-audio-btn:hover .audio-btn-icon-wrapper svg {
+  transform: scale(1.1);
+}
+
+.soundwave-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  width: 16px;
+  height: 14px;
+}
+
+.soundwave-bars .bar {
+  width: 2.5px;
+  height: 100%;
+  background-color: var(--primary-accent);
+  border-radius: 1px;
+  transform-origin: bottom;
+  transform: scaleY(0.3);
+  transition: transform var(--transition-fast);
+}
+
+/* Soundwave active playing animation */
+.glass-audio-btn.playing .soundwave-bars .bar {
+  animation: wave-bounce 1s ease-in-out infinite;
+}
+
+.glass-audio-btn.playing .soundwave-bars .bar-1 { animation-delay: 0.1s; }
+.glass-audio-btn.playing .soundwave-bars .bar-2 { animation-delay: 0.3s; }
+.glass-audio-btn.playing .soundwave-bars .bar-3 { animation-delay: 0.5s; }
+.glass-audio-btn.playing .soundwave-bars .bar-4 { animation-delay: 0.2s; }
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Viewport and Cinematic Slides
+   ========================================================================== */
+.slides-viewport {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(40px) scale(0.97);
+  transition: opacity 1.4s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 1.4s cubic-bezier(0.25, 1, 0.5, 1),
+              visibility 1.4s;
+  pointer-events: none;
+}
+
+/* Active Slide State */
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Past Slide State (Slide up and out) */
+.slide.past-inactive {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-60px) scale(0.96);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Glassmorphism Card Structure
+   ========================================================================== */
+.container-card {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: 28px;
+  padding: 4.5rem 3.5rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 
+              0 0 40px rgba(255, 42, 104, 0.05);
+  overflow: hidden;
+  transition: border-color var(--transition-medium), 
+              box-shadow var(--transition-medium);
+}
+
+.container-card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 
+              0 0 50px rgba(255, 42, 104, 0.12);
+}
+
+/* Internal shifting decorative light glow */
+.card-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 42, 104, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Handle scrollable content on mobile if text runs long */
+.scrollable-card {
+  max-height: 90vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 42, 104, 0.2) transparent;
+}
+
+.scrollable-card::-webkit-scrollbar {
+  width: 5px;
+}
+.scrollable-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollable-card::-webkit-scrollbar-thumb {
+  background: rgba(255, 42, 104, 0.2);
+  border-radius: 10px;
+}
+
+/* Text Center Helper */
+.text-center {
+  text-align: center;
+}
+
+/* ==========================================================================
+   Cinematic Typography & Content Elements
+   ========================================================================== */
+.romantic-font {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* Base Titles & Paragrahs */
+h1.cinematic-text, h2.cinematic-text {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 300;
+  line-height: 1.35;
+  margin-bottom: 1.5rem;
+  color: var(--text-white);
+}
+
+p.cinematic-text {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 300;
+  letter-spacing: 1.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+/* Cinematic Initial Reveal Delays for Slide 1 */
+.slide-content .cinematic-text {
+  opacity: 0;
+  filter: blur(10px);
+}
+
+.slide-content .line-1.delay-1 {
+  animation: cinematic-blur-in 1.8s cubic-bezier(0.25, 1, 0.5, 1) 0.5s forwards;
+}
+
+.slide-content .line-2.delay-2 {
+  animation: cinematic-blur-in 1.8s cubic-bezier(0.25, 1, 0.5, 1) 2.2s forwards;
+}
+
+.slide-content .delay-3 {
+  animation: cinematic-blur-in 1.6s cubic-bezier(0.25, 1, 0.5, 1) 3.8s forwards;
+  animation-fill-mode: forwards;
+}
+
+/* Dialogue Reveal box (Slide 2, Slide 3, Slide 5) */
+.dialogue-box, .why-asking-text, .epilogue-text, .epilogue-end {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  margin-bottom: 2.5rem;
+}
+
+.dialogue-box {
+  margin-bottom: 3.5rem;
+}
+
+.reveal-paragraph {
+  font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  opacity: 0; /* JS triggers '.animate' class to run keyframe */
+}
+
+.reveal-paragraph.animate {
+  animation: cinematic-blur-in 1.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Styled Paragraph highlights */
+.highlight-serif {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3.5vw, 1.85rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-white);
+  margin-top: 0.5rem;
+}
+
+.highlight-gold {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 600;
+  color: var(--secondary-accent);
+  text-shadow: 0 0 15px rgba(255, 215, 0, 0.25);
+  margin-top: 0.5rem;
+}
+
+.highlight-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--secondary-accent);
+  text-shadow: 0 0 20px var(--secondary-glow);
+  margin-top: 1rem;
+}
+
+/* Delayed buttons in paragraphs reveals */
+.button-wrapper {
+  opacity: 0;
+}
+
+.button-wrapper.animate {
+  animation: cinematic-blur-in 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* ==========================================================================
+   Buttons Component
+   ========================================================================== */
+.glow-btn {
+  background: linear-gradient(90deg, var(--primary-accent), #d10048);
+  border: none;
+  color: var(--text-white);
+  padding: 15px 32px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 20px var(--primary-glow);
+  transition: all var(--transition-medium);
+  animation: button-glow-breath 3s ease-in-out infinite;
+}
+
+.glow-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 6px 30px rgba(255, 42, 104, 0.7);
+  letter-spacing: 2px;
+}
+
+.glow-btn:active {
+  transform: translateY(-1px) scale(1);
+}
+
+.btn-arrow {
+  transition: transform var(--transition-fast);
+}
+
+.glow-btn:hover .btn-arrow {
+  transform: translateX(5px);
+}
+
+/* ==========================================================================
+   Section 3 — Glowing Beating Heart
+   ========================================================================== */
+.heart-pulse-container {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 3rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulsing-svg-heart {
+  width: 50px;
+  height: 50px;
+  fill: var(--primary-accent);
+  filter: drop-shadow(0 0 15px var(--primary-accent));
+  z-index: 5;
+  animation: heartbeat 1.5s infinite;
+}
+
+.ambient-pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px solid var(--primary-accent);
+  opacity: 0;
+  z-index: 1;
+}
+
+.ambient-pulse-ring.ring-1 {
+  animation: heart-ring-pulse 3s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.ambient-pulse-ring.ring-2 {
+  animation: heart-ring-pulse 3s cubic-bezier(0.215, 0.61, 0.355, 1) 1.5s infinite;
+}
+
+@keyframes heart-ring-pulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.8;
+  }
+  80% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Girlfriend Avatar styling inside Section 3 */
+.girlfriend-avatar-wrapper {
+  width: 140px;
+  height: 140px;
+  margin: 1.5rem auto 1rem auto;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+  box-shadow: 0 0 30px rgba(255, 42, 104, 0.45), 0 0 15px rgba(255, 215, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform var(--transition-medium);
+}
+
+.girlfriend-avatar-wrapper:hover {
+  transform: scale(1.06) rotate(2deg);
+  box-shadow: 0 0 40px rgba(255, 42, 104, 0.65), 0 0 25px rgba(255, 215, 0, 0.35);
+}
+
+.girlfriend-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.6);
+  display: block;
+}
+
+/* ==========================================================================
+   Section 4 — The Proposal Screen
+   ========================================================================== */
+.proposal-title {
+  font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+  color: var(--text-white);
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.proposal-feedback-box {
+  min-height: 50px;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feedback-msg-text {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--secondary-accent);
+  font-style: italic;
+  font-family: var(--font-serif);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+  animation: cinematic-blur-in 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.decision-buttons-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  min-height: 150px; /* Space to grow YES button */
+}
+
+/* Base decision button stylings */
+.decision-btn {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow var(--transition-fast), 
+              opacity 0.4s var(--transition-fast);
+}
+
+/* YES Button Styling */
+.yes-glow-btn {
+  background: linear-gradient(90deg, #ff2a68, #ff0044);
+  border: none;
+  color: var(--text-white);
+  padding: 16px 36px;
+  font-size: 1rem;
+  box-shadow: 0 0 20px rgba(255, 42, 104, 0.4);
+  z-index: 20;
+  transform: scale(var(--yes-scale, 1.0));
+  transform-origin: center;
+  animation: heartbeat 2s infinite;
+}
+
+.yes-glow-btn:hover {
+  transform: scale(calc(var(--yes-scale, 1.0) * 1.08));
+  box-shadow: 0 0 35px rgba(255, 42, 104, 0.8);
+}
+
+.btn-heart-beat {
+  display: inline-block;
+}
+
+/* NO Button Styling */
+.no-outline-btn {
+  background: transparent;
+  border: 1.5px solid var(--text-dimmed);
+  color: var(--text-muted);
+  padding: 14px 32px;
+  font-size: 0.95rem;
+  z-index: 10;
+  transform: scale(var(--no-scale, 1.0));
+  transform-origin: center;
+}
+
+.no-outline-btn:hover {
+  color: var(--text-white);
+  border-color: var(--text-white);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Fun pop/fat animation for NO button on final click */
+@keyframes no-pop-fat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.6); filter: blur(1px); }
+  100% { transform: scale(0); opacity: 0; visibility: hidden; }
+}
+
+.no-btn-pop-fat {
+  animation: no-pop-fat 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.5) forwards !important;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Section 5 — The Epilogue & Polaroid Slot
+   ========================================================================== */
+.final-text {
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+}
+
+.final-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--primary-accent);
+  text-shadow: 0 0 25px rgba(255, 42, 104, 0.35);
+  margin-top: 0.5rem;
+}
+
+.final-heart-wrapper {
+  margin: 1.5rem 0 2.5rem 0;
+  display: inline-block;
+}
+
+.beating-final-heart {
+  animation: heartbeat 1.2s infinite;
+  filter: drop-shadow(0 0 15px rgba(255, 42, 104, 0.5));
+}
+
+/* Polaroid interactive card frame */
+.polaroid-outer-slot {
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0 3.5rem 0;
+}
+
+.polaroid-frame {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 16px 16px 24px 16px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4),
+              0 0 20px rgba(255, 255, 255, 0.02);
+  transform: rotate(-3deg);
+  transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+  cursor: pointer;
+  max-width: 290px;
+  width: 100%;
+}
+
+.polaroid-frame:hover {
+  transform: rotate(0deg) scale(1.04);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5),
+              0 0 30px rgba(255, 42, 104, 0.15);
+  border-color: rgba(255, 42, 104, 0.3);
+}
+
+.polaroid-image-container {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #11020a;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.polaroid-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: cinematic-blur-in 0.8s ease-out forwards;
+}
+
+/* Fallback procedural decorative sunset card */
+.polaroid-fallback {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sunset-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #1f0113 0%, #430a27 45%, #a11b54 75%, #e6526f 100%);
+  opacity: 0.65;
+  z-index: 1;
+}
+
+.placeholder-graphic {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+}
+
+.placeholder-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+.polaroid-caption {
+  font-size: clamp(1.2rem, 3.5vw, 1.45rem);
+  color: var(--text-white);
+  margin-top: 15px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.epilogue-end {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 768px) {
+  .container-card {
+    padding: 3rem 2rem;
+    border-radius: 20px;
+  }
+  
+  .dialogue-box, .why-asking-text, .epilogue-text, .epilogue-end {
+    gap: 1.3rem;
+  }
+  
+  .decision-buttons-row {
+    flex-direction: column;
+    gap: 1.5rem;
+    min-height: 220px;
+  }
+  
+  .yes-glow-btn {
+    width: 80%;
+    order: 1; /* Keep YES on top when stacked */
+  }
+  
+  .no-outline-btn {
+    width: 60%;
+    order: 2;
+  }
+  
+  .audio-widget-container {
+    top: 12px;
+    right: 12px;
+  }
+  
+  .glass-audio-btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container-card {
+    padding: 2.2rem 1.4rem;
+  }
+  
+  .reveal-paragraph {
+    letter-spacing: 0.5px;
+  }
+  
+  .glow-btn {
+    width: 100%;
+    padding: 14px 24px;
+  }
+}
